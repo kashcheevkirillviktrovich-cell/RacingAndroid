@@ -30,6 +30,22 @@ jobs:
 
       - name: Build APK
         run: gradle -p source --no-daemon :app:assembleDebug
+        
+      - name: Fix JVM compatibility
+        run: |
+          cat >> source/app/build.gradle <<'EOF'
+
+          android {
+              compileOptions {
+                  sourceCompatibility JavaVersion.VERSION_1_8
+                  targetCompatibility JavaVersion.VERSION_1_8
+              }
+              kotlinOptions {
+                  jvmTarget = '1.8'
+              }
+          }
+          EOF
+
 
       - name: Upload APK
         uses: actions/upload-artifact@v4
